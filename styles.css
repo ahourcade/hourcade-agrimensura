@@ -82,6 +82,9 @@ p{margin:0 0 1em}
 .pillars li{display:flex;align-items:baseline;gap:20px;font-family:var(--f-title);font-stretch:110%;font-weight:700;font-size:28px;color:var(--monte);padding:16px 0;border-top:1px solid var(--linea)}
 .pillars li span{font-family:var(--f-mono);font-size:13px;font-weight:400;color:var(--surco)}
 
+.logos{list-style:none;margin:0 0 40px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.logos li{background:#fff;border:1px solid var(--linea);border-radius:var(--r);height:140px;display:flex;align-items:center;justify-content:center;padding:24px}
+.logos img{max-height:80px;max-width:100%;width:auto;height:auto;mix-blend-mode:multiply}
 .clients{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--linea)}
 .clients li{padding:22px 16px 22px 0;border-bottom:1px solid var(--linea);font-family:var(--f-title);font-stretch:105%;font-weight:600;font-size:18px;color:var(--monte)}
 
@@ -109,7 +112,7 @@ p{margin:0 0 1em}
   .hero__in,.split{grid-template-columns:1fr;gap:40px}
   .hero__img{aspect-ratio:16/10}
   .cards{grid-template-columns:repeat(2,1fr)}
-  .clients{grid-template-columns:repeat(2,1fr)}
+  .clients,.logos{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:760px){
   body{font-size:16px}
