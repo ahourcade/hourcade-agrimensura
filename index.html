@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="/styles.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"ProfessionalService","name":"Hourcade Agrimensura","description":"Agrimensura urbana, rural e industrial: estados parcelarios, propiedad horizontal, mensuras, georreferenciación, topografía y trazas de ductos.","url":"https://hourcadeagrimensura.com.ar","email":"info@hourcadeagrimensura.com.ar","telephone":"+54 11 4825 3582","address":{"@type":"PostalAddress","streetAddress":"Pueyrredón 1462","addressLocality":"Recoleta, Ciudad Autónoma de Buenos Aires","addressCountry":"AR"},"areaServed":"AR"}
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"Hourcade Agrimensura","description":"Agrimensura urbana, rural e industrial: estados parcelarios, propiedad horizontal, mensuras, georreferenciación, topografía y trazas de ductos.","url":"https://hourcadeagrimensura.com.ar","email":"info@hourcadeagrimensura.com.ar","telephone":"+54 11 4825 3582","address":{"@type":"PostalAddress","streetAddress":"Av. Las Heras 1450","addressLocality":"Recoleta, Ciudad Autónoma de Buenos Aires","addressCountry":"AR"},"areaServed":"AR"}
 </script>
 </head>
 <body>
@@ -209,9 +209,53 @@
     <div class="wrap">
       <header class="section__head">
         <p class="eyebrow">Tecnología</p>
-        <h2>Equipos actuales para medir más rápido y con más precisión</h2>
-        <p class="sub">Combinamos posicionamiento satelital, estaciones totales y drones con procesamiento digital, para entregar planos y datos exactos en menos tiempo.</p>
+        <h2>Equipos de última generación para medir más rápido y con más precisión</h2>
+        <p class="sub">Combinamos escaneo láser 3D, posicionamiento satelital, estaciones totales y drones con procesamiento digital, para entregar planos y datos exactos en menos tiempo.</p>
       </header>
+      <div class="eq">
+        <article class="eq__card">
+          <div class="eq__media">
+            <canvas id="nube" role="img" aria-label="Nube de puntos 3D de un edificio, árboles, terreno y un ducto, generada por el barrido de un escáner láser"></canvas>
+            <span class="eq__tag">Nube de puntos 3D</span>
+          </div>
+          <div class="eq__body">
+            <p class="eyebrow">Escáner láser de última generación</p>
+            <h3>GreenValley LiGrip O2 Lite</h3>
+            <p>Un escáner láser SLAM de mano: caminamos el edificio, el terreno o la instalación y en minutos obtenemos un modelo 3D completo, con millones de puntos medidos. Fachadas, interiores, volúmenes, árboles y ductos quedan registrados al detalle, sin tener que volver a medir.</p>
+            <ul class="eq__specs"><li>LiDAR SLAM</li><li>Modelo 3D en minutos</li><li>Interior y exterior</li><li>Georreferenciado con GNSS</li></ul>
+          </div>
+        </article>
+        <article class="eq__card">
+          <div class="gnss">
+            <svg viewBox="0 0 480 270" role="img" aria-label="Receptor GNSS recibiendo señal de satélites de varias constelaciones">
+<path class="orb" d="M-20 150 Q240 -40 500 150"/><path class="orb" d="M-20 190 Q240 10 500 190"/>
+<line class="ray" x1="70" y1="70" x2="240" y2="154"/>
+<line class="ray" x1="150" y1="40" x2="240" y2="154"/>
+<line class="ray" x1="245" y1="28" x2="240" y2="154"/>
+<line class="ray" x1="340" y1="42" x2="240" y2="154"/>
+<line class="ray" x1="420" y1="72" x2="240" y2="154"/>
+<line class="ray" x1="205" y1="95" x2="240" y2="154"/>
+<g transform="translate(70 70)"><rect class="sat" x="-5" y="-5" width="10" height="10" rx="2"/><rect x="-17" y="-2.5" width="9" height="5" fill="#C9A24A" opacity=".6"/><rect x="8" y="-2.5" width="9" height="5" fill="#C9A24A" opacity=".6"/><text x="0" y="22" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10" fill="#F3F0E8" opacity=".8">GPS</text></g>
+<g transform="translate(150 40)"><rect class="sat" x="-5" y="-5" width="10" height="10" rx="2"/><rect x="-17" y="-2.5" width="9" height="5" fill="#C9A24A" opacity=".6"/><rect x="8" y="-2.5" width="9" height="5" fill="#C9A24A" opacity=".6"/><text x="0" y="22" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10" fill="#F3F0E8" opacity=".8">GLONASS</text></g>
+<g transform="translate(245 28)"><rect class="sat" x="-5" y="-5" width="10" height="10" rx="2"/><rect x="-17" y="-2.5" width="9" height="5" fill="#C9A24A" opacity=".6"/><rect x="8" y="-2.5" width="9" height="5" fill="#C9A24A" opacity=".6"/><text x="0" y="22" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10" fill="#F3F0E8" opacity=".8">Galileo</text></g>
+<g transform="translate(340 42)"><rect class="sat" x="-5" y="-5" width="10" height="10" rx="2"/><rect x="-17" y="-2.5" width="9" height="5" fill="#C9A24A" opacity=".6"/><rect x="8" y="-2.5" width="9" height="5" fill="#C9A24A" opacity=".6"/><text x="0" y="22" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10" fill="#F3F0E8" opacity=".8">BeiDou</text></g>
+<g transform="translate(420 72)"><rect class="sat" x="-5" y="-5" width="10" height="10" rx="2"/><rect x="-17" y="-2.5" width="9" height="5" fill="#C9A24A" opacity=".6"/><rect x="8" y="-2.5" width="9" height="5" fill="#C9A24A" opacity=".6"/><text x="0" y="22" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10" fill="#F3F0E8" opacity=".8">QZSS</text></g>
+<g transform="translate(205 95)"><rect class="sat" x="-5" y="-5" width="10" height="10" rx="2"/><rect x="-17" y="-2.5" width="9" height="5" fill="#C9A24A" opacity=".6"/><rect x="8" y="-2.5" width="9" height="5" fill="#C9A24A" opacity=".6"/><text x="0" y="22" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10" fill="#F3F0E8" opacity=".8">SBAS</text></g>
+<g transform="translate(240 190) rotate(12)">
+<ellipse cx="0" cy="-30" rx="26" ry="9" fill="#F3F0E8"/><rect x="-26" y="-30" width="52" height="12" fill="#F3F0E8"/><ellipse cx="0" cy="-18" rx="26" ry="9" fill="#d9d3c2"/>
+<rect x="-2" y="-9" width="4" height="100" fill="#C9A24A"/></g>
+<line x1="240" y1="190" x2="240" y2="290" stroke="rgba(243,240,232,.35)" stroke-dasharray="4 4"/>
+<text x="262" y="250" font-family="IBM Plex Mono,monospace" font-size="11" fill="#C9A24A">IMU · jalón inclinado</text>
+</svg>
+          </div>
+          <div class="eq__body">
+            <p class="eyebrow">Receptor GNSS</p>
+            <h3>Kolida K5 IMU</h3>
+            <p>Posicionamiento satelital de precisión con 555/692 canales. Su sensor inercial (IMU) permite medir con el jalón inclinado, ideal para esquinas, medianeras y lugares de difícil acceso.</p>
+            <ul class="eq__specs"><li>GPS</li><li>GLONASS</li><li>Galileo</li><li>BeiDou</li><li>SBAS</li><li>QZSS</li></ul>
+          </div>
+        </article>
+      </div>
       <div class="tech__grid">
         <article>
           <svg aria-hidden="true" viewBox="0 0 48 48"><path d="M24 30v12M16 42h16M24 30a6 6 0 1 0 0-12 6 6 0 0 0 0 12Z"/><path d="M12 14a17 17 0 0 1 24 0M7 9a24 24 0 0 1 34 0"/></svg>
@@ -324,7 +368,7 @@
           <div><dt>Oficina</dt><dd><a href="tel:+541148253582">11 4825 3582</a></dd></div>
           <div><dt>Celular y WhatsApp</dt><dd><a href="https://wa.me/5491131206471">11 3120 6471</a></dd></div>
           <div><dt>Email</dt><dd><a href="mailto:info@hourcadeagrimensura.com.ar">info@hourcadeagrimensura.com.ar</a></dd></div>
-          <div><dt>Dirección</dt><dd>Pueyrredón 1462, Recoleta, CABA</dd></div>
+          <div><dt>Dirección</dt><dd>Av. Las Heras 1450, Recoleta, CABA</dd></div>
         </dl>
       </div>
       <form class="form" id="form" action="mailto:info@hourcadeagrimensura.com.ar" method="post" enctype="text/plain">
@@ -352,5 +396,6 @@
   </div>
 </footer>
 <script src="/main.js" defer></script>
+<script src="/pointcloud.js" defer></script>
 </body>
 </html>
