@@ -1,4 +1,4 @@
-// Menú móvil y armado del mail del formulario
+// Menú móvil y envío del formulario
 const toggle = document.querySelector('.nav__toggle');
 const menu = document.getElementById('menu');
 toggle.addEventListener('click', () => {
@@ -11,13 +11,56 @@ menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
   toggle.setAttribute('aria-expanded', 'false');
 }));
 
+// Envía la consulta por Web3Forms sin salir de la página
 const form = document.getElementById('form');
-form.addEventListener('submit', (e) => {
+const formStatus = document.getElementById('form-status');
+const formBtn = form.querySelector('[type="submit"]');
+const formBtnText = formBtn.textContent;
+const WHATSAPP = 'https://wa.me/5491131206471';
+
+function showStatus(type, text) {
+  formStatus.className = `form__status form__status--${type}`;
+  formStatus.textContent = text;
+  if (type === 'error') {
+    const a = document.createElement('a');
+    a.href = WHATSAPP;
+    a.textContent = 'escribinos por WhatsApp';
+    formStatus.append(' Probá de nuevo o ', a, '.');
+  }
+  formStatus.focus({ preventScroll: true });
+  formStatus.scrollIntoView({ block: 'nearest' });
+}
+
+form.addEventListener('submit', async (e) => {
   e.preventDefault();
-  const d = new FormData(form);
-  const asunto = `Consulta web: ${d.get('servicio')} · ${d.get('nombre')}`;
-  const cuerpo = `Nombre: ${d.get('nombre')}\nContacto: ${d.get('contacto')}\nServicio: ${d.get('servicio')}\n\n${d.get('mensaje') || ''}`;
-  window.location.href = `mailto:info@hourcadeagrimensura.com.ar?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
+  if (formBtn.disabled) return;
+  const data = Object.fromEntries(new FormData(form));
+  data.subject = `Consulta web: ${data.servicio || data.tipo} · ${data.nombre}`;
+  // Si dejó un email, "Responder" en Gmail le contesta directo a esa persona
+  const contacto = data.contacto.trim();
+  if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contacto)) data.replyto = contacto;
+
+  formStatus.className = 'form__status';
+  formStatus.textContent = '';
+  formBtn.disabled = true;
+  formBtn.textContent = 'Enviando…';
+  try {
+    const res = await fetch(form.action, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(data),
+    });
+    const out = await res.json();
+    if (!res.ok || !out.success) throw new Error(out.message || `HTTP ${res.status}`);
+    form.reset();
+    showStatus('ok', '¡Consulta enviada! Te respondemos a la brevedad.');
+  } catch (err) {
+    console.error('No se pudo enviar la consulta:', err);
+    showStatus('error', 'No pudimos enviar la consulta.');
+  } finally {
+    formBtn.disabled = false;
+    formBtn.textContent = formBtnText;
+  }
 });
 
 document.getElementById('y').textContent = new Date().getFullYear();
