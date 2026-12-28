@@ -17,7 +17,7 @@ form.addEventListener('submit', (e) => {
   const d = new FormData(form);
   const asunto = `Consulta web: ${d.get('tipo')} · ${d.get('nombre')}`;
   const cuerpo = `Nombre: ${d.get('nombre')}\nContacto: ${d.get('contacto')}\nTipo de inmueble: ${d.get('tipo')}\nUbicación: ${d.get('ubicacion') || ''}\n\n${d.get('mensaje') || ''}`;
-  window.location.href = `mailto:info@hourcadeagrimensura.com.ar?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
+  window.location.href = `mailto:mdhourcade@gmail.com?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
 });
 
 document.getElementById('y').textContent = new Date().getFullYear();
