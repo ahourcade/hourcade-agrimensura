@@ -371,7 +371,12 @@
           <div><dt>Dirección</dt><dd>Av. Las Heras 1450, Recoleta, CABA</dd></div>
         </dl>
       </div>
-      <form class="form" id="form" action="mailto:mdhourcade@gmail.com" method="post" enctype="text/plain">
+      <form class="form" id="form" action="https://api.web3forms.com/submit" method="post">
+        <!-- La access key de Web3Forms es pública: solo permite enviar a la casilla con la que se pidió -->
+        <input type="hidden" name="access_key" value="d2e3acfd-5ef0-40ff-9ac9-87d393f85969">
+        <input type="hidden" name="subject" value="Consulta desde la web">
+        <input type="hidden" name="from_name" value="Web Hourcade Agrimensura">
+        <input type="checkbox" name="botcheck" class="form__trap" tabindex="-1" autocomplete="off" aria-hidden="true">
         <label>Nombre<input name="nombre" autocomplete="name" required></label>
         <label>Email o teléfono<input name="contacto" autocomplete="email" required></label>
         <label>Tipo de inmueble
@@ -382,7 +387,7 @@
         <label>Ubicación<input name="ubicacion" placeholder="Barrio, partido o localidad"></label>
         <label>Mensaje<textarea name="mensaje" rows="4" placeholder="Qué necesitás, superficie aproximada, plazo…"></textarea></label>
         <button class="btn btn--trigo" type="submit">Enviar consulta</button>
-        <p class="form__note">Se abre tu programa de correo con el mensaje listo para enviar.</p>
+        <div class="form__status" id="form-status" role="status" tabindex="-1"></div>
       </form>
     </div>
   </section>

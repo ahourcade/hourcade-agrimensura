@@ -101,7 +101,14 @@ p{margin:0 0 1em}
 .form input,.form select,.form textarea{font:inherit;font-weight:400;font-size:16px;color:var(--grafito);background:#fff;border:1px solid rgba(26,29,26,.25);border-radius:8px;padding:12px 14px;min-height:48px}
 .form input:focus,.form select:focus,.form textarea:focus{border-color:var(--monte);outline:2px solid var(--trigo);outline-offset:1px}
 .form .btn{justify-self:start}
-.form__note{font-size:13px;color:var(--surco);margin:0}
+.form input.form__trap{display:none}
+.form .btn:disabled{opacity:.65;cursor:default;transform:none}
+.form__status{font-size:15px;line-height:1.5;border-radius:8px;outline:0}
+.form__status:empty{margin-top:-16px}
+.form__status--ok,.form__status--error{padding:14px 16px;border-left:4px solid}
+.form__status--ok{background:#E3EBDD;color:var(--monte);border-color:var(--monte);font-weight:600}
+.form__status--error{background:#F7E3DC;color:#7A2415;border-color:#A63A22}
+.form__status a{color:inherit;font-weight:600}
 
 .foot{background:var(--monte-2);color:var(--hueso);padding:48px 0}
 .foot__in{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
